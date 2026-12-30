@@ -36,4 +36,8 @@ export class TelemetryController {
   ) {
     return this.telemetryService.findBySensor(sensorId, user);
   }
+  @Get()
+findAll(@CurrentUser() user: any) {
+  return this.telemetryService.findAll(user);
+}
 }

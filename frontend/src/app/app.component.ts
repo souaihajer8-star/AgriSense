@@ -58,6 +58,27 @@ import { filter, Subscription } from 'rxjs';
           ◷ <span>Audit Logs</span>
         </a>
 
+<a routerLink="/farms" routerLinkActive="active">
+  <span>🌱</span>
+  Farms
+</a>
+<a routerLink="/zones" routerLinkActive="active">
+  <span>▦</span>
+  Zones
+</a>
+<a routerLink="/devices" routerLinkActive="active">
+  <span>▣</span>
+  Devices
+</a>
+<a routerLink="/analytics" routerLinkActive="active">
+  <span>▥</span>
+  Analytics
+</a>
+
+<a routerLink="/recommendations" routerLinkActive="active">
+  <span>✦</span>
+  Recommendations
+</a>
         <div class="sidebar-bottom">
           <span class="live-dot"></span>
           System interface

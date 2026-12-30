@@ -146,4 +146,29 @@ export class TelemetryService {
       take: 100,
     });
   }
+  async findAll(user: any) {
+  const query = this.readingRepository
+    .createQueryBuilder('reading')
+    .leftJoinAndSelect('reading.sensor', 'sensor')
+    .leftJoinAndSelect('sensor.zone', 'zone')
+    .leftJoinAndSelect('zone.farm', 'farm')
+    .leftJoinAndSelect('farm.organization', 'organization')
+    .orderBy('reading.recordedAt', 'DESC')
+    .take(500);
+
+  if (user.role !== 'PLATFORM_ADMIN') {
+    if (!user.organizationId) {
+      throw new ForbiddenException(
+        'You do not belong to an organization',
+      );
+    }
+
+    query.where(
+      'organization.id = :organizationId',
+      { organizationId: user.organizationId },
+    );
+  }
+
+  return query.getMany();
+}
 }
