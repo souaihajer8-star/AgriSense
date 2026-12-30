@@ -6,7 +6,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-
+import { CropsModule } from './crops/crops.module';
 import { AuthModule } from './auth/auth.module';
 import { OrganizationsModule } from './organizations/organizations.module';
 import { UsersModule } from './users/users.module';
@@ -49,6 +49,7 @@ import { AuditLogsModule } from './audit-logs/audit-logs.module';
     UsersModule,
     FarmsModule,
     ZonesModule,
+      CropsModule,
     SensorsModule,
     TelemetryModule,
     RulesModule,
